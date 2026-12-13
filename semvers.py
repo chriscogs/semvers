@@ -45,14 +45,14 @@ class Version:
 def parse_version(text: str) -> Version:
     raw = (text or "").strip()
     if not raw or raw.startswith("-") or raw.endswith("-"):
-        raise ValueError(f"版本号不合法: {text}")
+        raise ValueError(f"invalid version: {text}")
     core, _, pre = raw.partition("-")
     parts = core.split(".")
     if len(parts) != 3 or not all(part.isdigit() for part in parts):
-        raise ValueError(f"版本号不合法: {text}")
+        raise ValueError(f"invalid version: {text}")
     pre_parts = tuple(piece for piece in pre.split(".") if piece) if pre else ()
     if pre and len(pre_parts) != pre.count(".") + 1:
-        raise ValueError(f"预发布不合法: {text}")
+        raise ValueError(f"invalid prerelease: {text}")
     return Version(int(parts[0]), int(parts[1]), int(parts[2]), pre_parts)
 
 
@@ -103,7 +103,7 @@ def release_of(text: str) -> str:
 
 def latest_version(items: list[str]) -> str:
     if not items:
-        raise ValueError("没有版本")
+        raise ValueError("versions must not be empty")
     return max(items, key=parse_version)
 
 def same_minor(left: str, right: str) -> bool:
