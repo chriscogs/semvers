@@ -112,3 +112,6 @@ def same_minor(left: str, right: str) -> bool:
 def zero_version(text: str) -> bool:
     parsed = parse_version(text)
     return parsed.major == 0 and parsed.minor == 0 and parsed.patch == 0
+
+def same_major(left: str, right: str) -> bool:
+    return major_of(left) == major_of(right)
