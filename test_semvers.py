@@ -1,6 +1,6 @@
 import unittest
 
-from semvers import is_prerelease, latest_version, major_of, minor_of, newer, older, parse_version, patch_of, release_of, same_release, same_version, sort_versions, stable_versions, same_minor, zero_version
+from semvers import is_prerelease, latest_version, major_of, minor_of, newer, older, parse_version, patch_of, release_of, same_release, same_version, sort_versions, stable_versions, same_minor, zero_version, same_major
 
 
 class SemversTest(unittest.TestCase):
@@ -42,6 +42,9 @@ class SemversTest(unittest.TestCase):
 
         self.assertTrue(zero_version("0.0.0"))
         self.assertFalse(zero_version("1.10.0"))
+
+        self.assertTrue(same_major("1.2.0", "1.9.3"))
+        self.assertFalse(same_major("1.2.0", "2.0.0"))
 
 if __name__ == "__main__":
     unittest.main()
