@@ -115,3 +115,6 @@ def zero_version(text: str) -> bool:
 
 def same_major(left: str, right: str) -> bool:
     return major_of(left) == major_of(right)
+
+def same_patch(left: str, right: str) -> bool:
+    return patch_of(left) == patch_of(right)
