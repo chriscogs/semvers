@@ -118,3 +118,6 @@ def same_major(left: str, right: str) -> bool:
 
 def same_patch(left: str, right: str) -> bool:
     return patch_of(left) == patch_of(right)
+
+def stable_count(items: list[str]) -> int:
+    return len(stable_versions(items))
