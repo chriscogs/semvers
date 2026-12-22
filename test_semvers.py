@@ -1,6 +1,6 @@
 import unittest
 
-from semvers import is_prerelease, latest_version, major_of, minor_of, newer, older, parse_version, patch_of, release_of, same_release, same_version, sort_versions, stable_versions, same_minor, zero_version, same_major, same_patch
+from semvers import is_prerelease, latest_version, major_of, minor_of, newer, older, parse_version, patch_of, release_of, same_release, same_version, sort_versions, stable_versions, same_minor, zero_version, same_major, same_patch, stable_count
 
 
 class SemversTest(unittest.TestCase):
@@ -48,6 +48,8 @@ class SemversTest(unittest.TestCase):
 
         self.assertTrue(same_patch("1.2.5", "2.0.5"))
         self.assertFalse(same_patch("1.2.5", "1.2.6"))
+
+        self.assertEqual(stable_count(["1.0.0", "1.1.0-rc.1"]), 1)
 
 if __name__ == "__main__":
     unittest.main()
