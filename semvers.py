@@ -121,3 +121,6 @@ def same_patch(left: str, right: str) -> bool:
 
 def stable_count(items: list[str]) -> int:
     return len(stable_versions(items))
+
+def prerelease_count(items: list[str]) -> int:
+    return sum(1 for item in items if is_prerelease(item))
